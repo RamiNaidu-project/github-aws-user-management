@@ -1,0 +1,37 @@
+# Node
+node_modules/
+dist/
+
+# CDKTF
+cdktf.out/
+.gen/
+
+# Build output
+*.js
+*.js.map
+*.d.ts
+!jest.config.js
+
+# Terraform state (never commit)
+*.tfstate
+*.tfstate.backup
+.terraform/
+terraform.tfvars
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Coverage
+coverage/

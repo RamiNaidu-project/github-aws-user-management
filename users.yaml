@@ -1,0 +1,88 @@
+# =============================================================================
+# User Configuration — Single source of truth
+# Add / remove users here. Changes are applied on next deploy.
+# =============================================================================
+
+teams:
+  - name: backend
+    description: "Backend Engineering Team"
+    privacy: closed
+
+  - name: frontend
+    description: "Frontend Engineering Team"
+    privacy: closed
+
+  - name: devops
+    description: "DevOps / Platform Engineering Team"
+    privacy: closed
+
+accounts:
+  - alias: dev
+    description: "Development AWS Account"
+    iamGroupName: dev-developers
+    policies:
+      - arn:aws:iam::aws:policy/ReadOnlyAccess
+
+  - alias: prod
+    description: "Production AWS Account"
+    iamGroupName: prod-readonly
+    policies:
+      - arn:aws:iam::aws:policy/ReadOnlyAccess
+
+  - alias: devops
+    description: "DevOps AWS Account"
+    iamGroupName: devops-engineers
+    policies:
+      - arn:aws:iam::aws:policy/ReadOnlyAccess
+      - arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess
+
+users:
+  - name: alice
+    displayName: "Alice Johnson"
+    email: alice@example.com
+    github_team: backend
+    aws_account: dev
+    role: member
+    tags:
+      department: engineering
+      costCenter: "CC-001"
+
+  - name: bob
+    displayName: "Bob Smith"
+    email: bob@example.com
+    github_team: frontend
+    aws_account: prod
+    role: member
+    tags:
+      department: engineering
+      costCenter: "CC-002"
+
+  - name: carol
+    displayName: "Carol White"
+    email: carol@example.com
+    github_team: backend
+    aws_account: dev
+    role: admin
+    tags:
+      department: engineering
+      costCenter: "CC-001"
+
+  - name: dave
+    displayName: "Dave Brown"
+    email: dave@example.com
+    github_team: devops
+    aws_account: devops
+    role: member
+    tags:
+      department: platform
+      costCenter: "CC-003"
+
+  - name: eve
+    displayName: "Eve Martinez"
+    email: eve@example.com
+    github_team: frontend
+    aws_account: dev
+    role: member
+    tags:
+      department: engineering
+      costCenter: "CC-002"
